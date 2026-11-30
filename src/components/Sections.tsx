@@ -125,7 +125,7 @@ export function OnTheEasel() {
           </span>
         </Reveal>
         <p>Golden drapery, a sculpted head, a story not yet told. Follow the work as it comes together.</p>
-        <Button href={site.instagram}>{`Follow on Instagram ${site.handle}`}</Button>
+        <Button href={site.instagram}>{`Follow ${site.handle}`}</Button>
       </div>
     </section>
   );
