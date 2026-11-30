@@ -1784,8 +1784,7 @@ html.has-cursor .loupe {
 }
 
 @media (max-width: 900px) {
-  .nav__meta,
-  .nav__cta {
+  .nav__meta {
     display: none;
   }
   .menu {
