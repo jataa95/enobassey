@@ -5,6 +5,7 @@ import Image from "next/image";
 import { works, type Media, type Work } from "@/content/site";
 import { Film, Reveal } from "./motion";
 import { Lightbox } from "./Lightbox";
+import { Button } from "./Button";
 
 /** Fires an event the commission form listens to, then scrolls to it. */
 export function enquire(subject: string) {
@@ -117,12 +118,12 @@ export function Works() {
                 </div>
               </dl>
               <div className="work__ctas">
-                <button className="pill pill--fg" onClick={() => enquire(workLabel(w))}>
+                <Button variant="fg" onClick={() => enquire(workLabel(w))}>
                   Enquire about this work
-                </button>
-                <button className="pill pill--line" onClick={() => open(w, 0)}>
-                  See all {1 + w.details.length + (w.film ? 1 : 0)} views
-                </button>
+                </Button>
+                <Button variant="line" icon="none" onClick={() => open(w, 0)}>
+                  {`See all ${1 + w.details.length + (w.film ? 1 : 0)} views`}
+                </Button>
               </div>
             </div>
           </li>

@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Media } from "@/content/site";
+import { Button } from "./Button";
 
 export function Lightbox({ items, index, title, onClose }: { items: Media[]; index: number; title: string; onClose: () => void }) {
   const [i, setI] = useState(index);
   const [zoom, setZoom] = useState(false);
-  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
   const startX = useRef<number | null>(null);
   const go = (d: number) => {
     setZoom(false);
@@ -18,7 +19,7 @@ export function Lightbox({ items, index, title, onClose }: { items: Media[]; ind
     const html = document.documentElement;
     const prev = document.activeElement as HTMLElement | null;
     html.classList.add("locked");
-    closeRef.current?.focus();
+    barRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") go(1);
@@ -48,14 +49,14 @@ export function Lightbox({ items, index, title, onClose }: { items: Media[]; ind
         startX.current = null;
       }}
     >
-      <div className="lightbox__bar">
+      <div className="lightbox__bar" ref={barRef}>
         <span>{title}</span>
         <span>
           {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
-        <button ref={closeRef} onClick={onClose} className="pill pill--light">
+        <Button onClick={onClose} variant="cream" size="sm" icon="none">
           Close
-        </button>
+        </Button>
       </div>
 
       <div

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { nav, site, works } from "@/content/site";
+import { Button } from "./Button";
 
 const previews = [works[0], works[2], works[1], works[3], works[4], works[5]];
 
@@ -36,9 +37,9 @@ export function Nav() {
           {site.role} · {site.country}
         </p>
         <div className="nav__right">
-          <a href="#commission" className="pill pill--ghost nav__cta">
+          <Button href="#commission" size="sm" icon="none" className="nav__cta">
             Commission
-          </a>
+          </Button>
           <button className="nav__menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
             <span className="nav__menu-label">{open ? "Close" : "Menu"}</span>
             <span className="nav__burger" aria-hidden="true">

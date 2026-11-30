@@ -3,6 +3,7 @@ import { closeups, exhibitions, faqs, keywords, nav, site, steps, works } from "
 import { Film, Reveal } from "./motion";
 import { NowBadge } from "./Hero";
 import { Loupe, Statement } from "./Interactive";
+import { Button } from "./Button";
 
 export function Marquee() {
   const row = [...keywords, ...keywords];
@@ -124,9 +125,7 @@ export function OnTheEasel() {
           </span>
         </Reveal>
         <p>Golden drapery, a sculpted head, a story not yet told. Follow the work as it comes together.</p>
-        <a className="pill pill--light" href={site.instagram} target="_blank" rel="noopener noreferrer">
-          Follow on Instagram {site.handle}
-        </a>
+        <Button href={site.instagram}>{`Follow on Instagram ${site.handle}`}</Button>
       </div>
     </section>
   );
@@ -218,9 +217,9 @@ export function Faq() {
           </span>
         </Reveal>
         <p>Anything else? Ask the studio directly.</p>
-        <a className="pill pill--ink" href={`mailto:${site.email}`}>
+        <Button href={`mailto:${site.email}`} variant="ink">
           Ask the studio
-        </a>
+        </Button>
       </div>
       <div className="faq__list">
         {faqs.map((f, i) => (

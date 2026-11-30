@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { exhibitions, site, works } from "@/content/site";
+import { Button } from "./Button";
 
 const SLIDE_MS = 4200;
 
@@ -113,12 +114,10 @@ export function Hero() {
           Paintings of Black figures carrying their heritage with grace: cowries, coral, bronze and the quiet glory of being seen.
         </p>
         <div className="hero__ctas">
-          <a href="#works" className="pill pill--light">
-            View the works
-          </a>
-          <a href="#commission" className="pill pill--line">
+          <Button href="#works">View the works</Button>
+          <Button href="#commission" variant="line">
             Commission a piece
-          </a>
+          </Button>
         </div>
       </div>
 

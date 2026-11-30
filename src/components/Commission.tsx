@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { site, works } from "@/content/site";
 import { workLabel } from "./Works";
+import { Button } from "./Button";
 
 const general = ["A commissioned portrait", "A couple or family portrait", "A portrait with a pet"];
 const sizes = ["Not sure yet", "Small (up to 24 in)", "Medium (around 36 × 48 in)", "Large (48 × 60 in or more)"];
@@ -93,9 +94,9 @@ export function Commission() {
           <span>Tell the story</span>
           <textarea name="story" rows={4} placeholder="Who is it for? What should they wear, hold or carry? Any photos you'd like to share?" />
         </label>
-        <button className="pill pill--accent form__send" type="submit">
+        <Button type="submit" icon="up" className="form__send">
           {sent ? "Opening your email app…" : "Send enquiry"}
-        </button>
+        </Button>
         <p className="form__note">This opens your email app with everything filled in. Prefer Instagram? DM {site.handle}.</p>
       </form>
     </section>
